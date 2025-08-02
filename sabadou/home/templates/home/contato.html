@@ -1,0 +1,20 @@
+<html>
+<head>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <h1>Informe seu nome</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="nome" placeholder="Seu nome">
+        <input type="text" name="email" placeholder="Seu email">
+        <button type="submit"> Enviar </button>
+    </form> 
+    {% if nomeCompleto%}
+        <h1>Olá, {{nomeCompleto}}, enviado email com sucesso para {{email}}! </h1>
+    {% else %}
+        <h1>Olá, bem-vindo! </h1>
+    {% endif %}    
+</body>
+
+</html>
